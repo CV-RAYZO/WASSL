@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wassl - بوابتك الموثوقة في تركيا</title>
+    <meta name="description" content="يقدم وصل خدمات شاملة تشمل العقارات، السياحة، التعليم، الرعاية الصحية، وحلول الأعمال في تركيا">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Flatpickr -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/material_blue.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+</head>
+
+<body>
+
+    <!-- ============================================
+         HEADER & NAVIGATION
+         ============================================ -->
+    <header id="main-header">
+        <div class="container">
+            <nav>
+                <a class="logo" onclick="navigateTo('home')">
+                    <img src="Wassl%20Logo.png" alt="Wassl Logo" style="height:50px;width:auto;object-fit:contain;">
+                </a>
+
+                
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a onclick="navigateTo('home')" class="nav-home active" data-key="navHome">الرئيسية</a></li>
+                    <li><a onclick="navigateTo('services')" class="nav-services" data-key="navServices">الخدمات</a></li>
+                    <li><a onclick="navigateTo('home#about')" class="nav-about" data-key="navAbout">من نحن</a></li>
+                    <li><a onclick="navigateTo('home#appointments')" class="nav-appointments" data-key="navAppointments">المواعيد</a></li>
+                    <li><a onclick="navigateTo('home#contact')" class="nav-contact" data-key="navContact">اتصل بنا</a></li>
+
+                    <!-- Mobile Auth -->
+                    <li class="mobile-auth" id="mobileAuth"></li>
+
+                    <li class="lang-switch-li-mobile">
+                        <button class="lang-switch" onclick="toggleLanguage()">
+                            <i class="fas fa-globe"></i>
+                            <span data-key="langBtn">English</span>
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Desktop Auth -->
+                <div class="auth-buttons" id="authButtons"></div>
+
+                <button class="lang-switch lang-switch-desktop" onclick="toggleLanguage()">
+                    <i class="fas fa-globe"></i>
+                    <span data-key="langBtn">English</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============================================
+         HOME PAGE
+         ============================================ -->
+    <section id="home-page" class="service-page active">
+
+        <!-- Hero -->
+        <div class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 data-key="heroTitle">بوابتك الموثوقة في تركيا</h1>
+                    <p data-key="heroSubtitle">خدمات شاملة للعقارات، السياحة، التعليم، الرعاية الصحية، وحلول الأعمال. متمركزون في بولو، نخدم جميع أنحاء تركيا بتميز وموثوقية.</p>
+                    <button onclick="navigateTo('services')" class="cta-button">
+                        <span data-key="ctaText">ابدأ رحلتك</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latest Opportunities -->
+        <section id="latest-opportunities" style="padding:4rem 0;background:#f8fafc;">
+            <div class="container">
+                <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem;">
+                    <div>
+                        <h2 class="section-title" data-key="latestOppTitle" style="margin-bottom:.5rem;text-align:right;">أحدث الفرص</h2>
+                        <p class="section-subtitle" data-key="latestOppSubtitle" style="text-align:right;">عروض جديدة مميزة لك</p>
+                    </div>
+                    <button onclick="navigateTo('opportunities')" class="auth-btn secondary" style="border-radius:30px;padding:.5rem 1.5rem;">
+                        <span data-key="seeAllBtn">عرض الكل</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+                <div class="products-grid" id="latest-opportunities-grid">
+                    <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section class="services" id="services">
+            <div class="container">
+                <h2 class="section-title" data-key="servicesTitle">خدماتنا المتميزة</h2>
+                <p class="section-subtitle" data-key="servicesSubtitle">حلول شاملة مصممة خصيصاً لاحتياجاتك في تركيا</p>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-building"></i></div>
+                        <h3 data-key="service1Title">الخدمات العقارية</h3>
+                        <p data-key="service1Desc">اعثر على عقار أحلامك في أكثر المواقع المرغوبة في تركيا.</p>
+                        <button onclick="navigateTo('real-estate')" class="service-link">
+                            <span data-key="service1Link">اكتشف العقارات</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-plane"></i></div>
+                        <h3 data-key="service2Title">الخدمات السياحية</h3>
+                        <p data-key="service2Desc">اختبر جمال تركيا الأخاذ مع باقاتنا السياحية المختارة بعناية.</p>
+                        <button onclick="navigateTo('tourism')" class="service-link">
+                            <span data-key="service2Link">استكشف تركيا</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h3 data-key="service3Title">الخدمات الطلابية</h3>
+                        <p data-key="service3Desc">تنقل في نظام التعليم التركي بإرشاد خبرائنا.</p>
+                        <button onclick="navigateTo('student')" class="service-link">
+                            <span data-key="service3Link">ابدأ رحلتك</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-heartbeat"></i></div>
+                        <h3 data-key="service4Title">الخدمات العلاجية</h3>
+                        <p data-key="service4Desc">الوصول إلى نظام الرعاية الصحية العالمي في تركيا.</p>
+                        <button onclick="navigateTo('medical')" class="service-link">
+                            <span data-key="service4Link">ابحث عن العلاج</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-briefcase"></i></div>
+                        <h3 data-key="service5Title">خدمات الأعمال</h3>
+                        <p data-key="service5Desc">أطلق أو وسع عملك في تركيا مع استشاراتنا المهنية.</p>
+                        <button onclick="navigateTo('business')" class="service-link">
+                            <span data-key="service5Link">نَمِ بأعمالك</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-hands-helping"></i></div>
+                        <h3 data-key="service6Title">خدمات إضافية</h3>
+                        <p data-key="service6Desc">دعم شامل يشمل الخدمات القانونية، الترجمة، تصاريح الإقامة، والتأمين.</p>
+                        <button onclick="navigateTo('other')" class="service-link">
+                            <span data-key="service6Link">عرض جميع الخدمات</span>
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2 data-key="aboutTitle">شريكك الموثوق في تركيا</h2>
+                        <p data-key="aboutP1">وصل هو مزود الخدمات المتميز الخاص بك، بمقر رئيسي في بولو ووصول على مستوى تركيا.</p>
+                        <p data-key="aboutP2">سواء كنت تبحث عن استثمارات عقارية، تخطط لعطلة تركية لا تُنسى، تتطلع إلى فرص تعليمية.</p>
+                        <p data-key="aboutP3">فريقنا المتفاني من محترفي الصناعة ملتزم بتقديم خدمة استثنائية.</p>
+                        <div class="stats">
+                            <div class="stat-item">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-text" data-key="statText1">عملاء سعداء</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">7+</div>
+                                <div class="stat-text" data-key="statText2">سنوات خبرة</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">24/7</div>
+                                <div class="stat-text" data-key="statText3">دعم عملاء</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <div style="width:100%;height:400px;background:linear-gradient(135deg,var(--primary-light) 0%,var(--primary) 100%);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:white">
+                            <i class="fas fa-users" style="font-size:5rem;opacity:.7"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointments -->
+        <section class="appointments" id="appointments">
+            <div class="container">
+                <h2 class="section-title" data-key="appointmentsTitle">جدول استشارتك</h2>
+                <p class="section-subtitle" data-key="appointmentsSubtitle">دعنا نناقش كيف يمكننا مساعدتك في تحقيق أهدافك في تركيا</p>
+                <form class="appointment-form" id="appointmentForm">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                        <div class="form-group">
+                            <label for="app-first-name">الاسم الاول</label>
+                            <input type="text" id="app-first-name" name="first-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="app-last-name" data-key="labelLastName">الاسم الأخير</label>
+                                <input type="text" id="app-last-name" name="last-name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="app-email" data-key="labelEmail">البريد الإلكتروني</label>
+                            <input type="email" id="app-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="app-phone" data-key="labelPhone">رقم الهاتف</label>
+                            <input type="tel" id="app-phone" name="phone" required>
+                    </div>
+                             <div class="form-group">
+                            <label for="service" data-key="labelService">الخدمة المطلوبة</label>
+                              <select id="service" name="service" required>
+                            <option value="" data-key="optionSelect">اختر خدمة...</option>
+                            <option value="real-estate" data-key="option1">الخدمات العقارية</option>
+                            <option value="tourism" data-key="option2">الخدمات السياحية</option>
+                            <option value="student" data-key="option3">الخدمات الطلابية</option>
+                            <option value="medical" data-key="option4">الخدمات العلاجية</option>
+                            <option value="business" data-key="option5">خدمات الأعمال</option>
+                         <option value="other" data-key="option6">خدمات أخرى</option>
+                       </select>
+                        </div>
+                    <div class="form-group">
+                   <label for="date" data-key="labelDate">التاريخ المفضل</label>
+                   <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                          <label for="message" data-key="labelMessage">متطلباتك</label>
+                         <textarea id="message" name="message" data-key="requirementsPlaceholder"></textarea>
+                        </div>
+                    <button type="submit" class="submit-btn">
+                        <span data-key="btnText">طلب استشارة</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                    <div class="success-message" id="successMessage">
+                        <span data-key="successText">شكراً لك! تم استلام طلب استشارتك.</span>
+                    </div>
+                    <div class="error-message" id="errorMessage">
+                        <span data-key="errorText">حدث خطأ أثناء إرسال الطلب. يرجى المحاولة مرة أخرى.</span>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <h2 class="section-title" data-key="contactTitle">تواصل معنا</h2>
+                <p class="section-subtitle" data-key="contactSubtitle">نحن هنا للإجابة على أسئلتك ومساعدتك في البدء</p>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <h3 data-key="contact1Title">موقعنا</h3>
+                        <p data-key="contact1Info">بولو، تركيا</p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <h3 data-key="contact2Title">اتصل بنا</h3>
+                        <p data-key="contact2Info">+90 538 213 6214</p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <h3 data-key="contact3Title">راسلنا</h3>
+                        <p data-key="contact3Info">wasslservices@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </section><!-- END HOME PAGE -->
+
+
+    <!-- ============================================
+         BUSINESS DASHBOARD
+         ============================================ -->
+    <section id="business-dashboard-page" class="dashboard-section">
+        <div class="dashboard-header">
+            <div class="container">
+                <h1 data-key="businessDashboardTitle">لوحة تحكم مقدم الخدمة</h1>
+                <p data-key="businessDashboardSubtitle">إدارة خدماتك وعرض إحصائياتك</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="dashboard-content">
+                <div class="dashboard-sidebar">
+                    <div class="user-info">
+                        <h3 id="welcome-business-user" data-key="welcomeUser">مرحباً،</h3>
+                        <div class="user-role-badge" id="user-role-badge-business">مقدم خدمة</div>
+                    </div>
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="business-products-count">0</div>
+                            <div class="stat-label" data-key="productsCount">الخدمات المنشورة</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="business-total-views">0</div>
+                            <div class="stat-label" data-key="totalViews">إجمالي المشاهدات</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="business-favorites-count">0</div>
+                            <div class="stat-label" data-key="totalFavorites">إجمالي المفضلة</div>
+                        </div>
+                    </div>
+                    <button onclick="showAddProductModal()" class="auth-btn" style="width:100%;margin-top:2rem;">
+                        <i class="fas fa-plus"></i>
+                        <span data-key="addProductBtn">إضافة خدمة جديدة</span>
+                    </button>
+                    <button onclick="showMyProducts()" class="auth-btn secondary" style="width:100%;margin-top:1rem;">
+                        <i class="fas fa-list"></i>
+                        <span data-key="myProductsBtn">خدماتي المنشورة</span>
+                    </button>
+                    <button onclick="showBusinessStats()" class="auth-btn secondary" style="width:100%;margin-top:1rem;">
+                        <i class="fas fa-chart-bar"></i>
+                        <span data-key="businessStatsBtn">الإحصائيات</span>
+                    </button>
+                </div>
+                <div class="dashboard-main">
+                    <h2 data-key="myProducts">خدماتك المنشورة</h2>
+                    <div class="products-grid" id="business-dashboard-products"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         CUSTOMER DASHBOARD
+         ============================================ -->
+    <section id="customer-dashboard-page" class="dashboard-section">
+        <div class="dashboard-header">
+            <div class="container">
+                <h1 data-key="customerDashboardTitle">لوحة تحكم العميل</h1>
+                <p data-key="customerDashboardSubtitle">استعرض الخدمات وأضفها للمفضلة</p>
+            </div>
+        </div>
+        <div class="container">
+            <div class="dashboard-content">
+                <div class="dashboard-sidebar">
+                    <div class="user-info">
+                        <h3 id="welcome-customer-user" data-key="welcomeUser">مرحباً،</h3>
+                        <div class="user-role-badge" id="user-role-badge-customer">عميل</div>
+                    </div>
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="customer-favorites-count">0</div>
+                            <div class="stat-label" data-key="favoritesCount">المفضلة</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="customer-viewed-count">0</div>
+                            <div class="stat-label" data-key="viewedCount">الخدمات المستعرضة</div>
+                        </div>
+                    </div>
+                    <div class="service-nav-links" style="margin-top:2rem;">
+                        <button onclick="loadAllServicesForCustomer()" class="service-nav-link active">
+                            <i class="fas fa-th"></i>
+                            <span data-key="allServices">جميع الخدمات</span>
+                        </button>
+                    </div>
+                    <div class="service-categories" style="margin-top:1rem;">
+                        <button onclick="showCategoryForCustomer('real-estate')" class="service-nav-link"><i class="fas fa-building"></i><span>العقارات</span></button>
+                        <button onclick="showCategoryForCustomer('tourism')" class="service-nav-link"><i class="fas fa-plane"></i><span>السياحة</span></button>
+                        <button onclick="showCategoryForCustomer('student')" class="service-nav-link"><i class="fas fa-graduation-cap"></i><span>الطلابية</span></button>
+                        <button onclick="showCategoryForCustomer('medical')" class="service-nav-link"><i class="fas fa-heartbeat"></i><span>الطبية</span></button>
+                        <button onclick="showCategoryForCustomer('business')" class="service-nav-link"><i class="fas fa-briefcase"></i><span>الأعمال</span></button>
+                    </div>
+                    <button onclick="showMyFavorites()" class="auth-btn" style="width:100%;margin-top:2rem;">
+                        <i class="fas fa-heart"></i>
+                        <span data-key="myFavoritesBtn">قائمة المفضلة</span>
+                    </button>
+                </div>
+                <div class="dashboard-main">
+                    <h2 id="customer-dashboard-section-title" data-key="availableServices">الخدمات المتاحة</h2>
+                    <div class="products-grid" id="customer-dashboard-products"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         SERVICES HUB
+         ============================================ -->
+    <section id="services-hub-page" class="service-page">
+        <div class="service-header">
+            <div class="container">
+                <h1 data-key="servicesTitle">خدماتنا المتميزة</h1>
+                <p data-key="servicesSubtitle">اختر الخدمة التي تريد استكشافها</p>
+            </div>
+        </div>
+        <div class="container">
+            <!-- Tabs -->
+            <div class="service-tabs" id="serviceTabs">
+                <button class="service-tab active" onclick="navigateTo('real-estate')"><i class="fas fa-building"></i><span data-key="service1Title">العقارات</span></button>
+                <button class="service-tab" onclick="navigateTo('tourism')"><i class="fas fa-plane"></i><span data-key="service2Title">السياحة</span></button>
+                <button class="service-tab" onclick="navigateTo('student')"><i class="fas fa-graduation-cap"></i><span data-key="service3Title">الطلابية</span></button>
+                <button class="service-tab" onclick="navigateTo('medical')"><i class="fas fa-heartbeat"></i><span data-key="service4Title">العلاجية</span></button>
+                <button class="service-tab" onclick="navigateTo('business')"><i class="fas fa-briefcase"></i><span data-key="service5Title">الأعمال</span></button>
+                <button class="service-tab" onclick="navigateTo('other')"><i class="fas fa-hands-helping"></i><span data-key="service6Title">إضافية</span></button>
+            </div>
+
+            <div id="services-container">
+
+                <!-- Real Estate -->
+                <div id="real-estate-page" class="service-content" style="display:block;">
+                    <h2 data-key="service1Title">الخدمات العقارية</h2>
+                    <p data-key="service1Desc">اعثر على عقار أحلامك في أكثر المواقع المرغوبة في تركيا.</p>
+                    <div class="service-form">
+                        <h2 data-key="realEstateFormTitle">طلب استشارة عقارية</h2>
+                        <form id="realEstateForm">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                        <div class="form-group">
+                       <label for="re-first-name" data-key="labelFirstName">الاسم الأول</label>
+                    <input type="text" id="re-first-name" name="first-name" required>
+                          </div>
+                          <div class="form-group">
+                           <label for="re-last-name" data-key="labelLastName">الاسم الأخير</label>
+                           <input type="text" id="re-last-name" name="last-name" required>
+                        </div>
+                              <div class="form-group">
+    <label for="re-email" data-key="labelEmail">البريد الإلكتروني</label>
+    <input type="email" id="re-email" name="email" required>
+</div>
+
+<div class="form-group">
+    <label for="re-phone" data-key="labelPhone">رقم الهاتف</label>
+    <input type="tel" id="re-phone" name="phone" required>
+</div>
+
+<div class="form-group">
+    <label for="property-type" data-key="realEstateLabel1">نوع العقار</label>
+    <select id="property-type" name="property-type" required>
+        <option value="" data-key="realEstateOptionSelect">اختر نوع العقار</option>
+        <option value="apartment" data-key="realEstateOption1">شقة</option>
+        <option value="villa" data-key="realEstateOption2">فيلا</option>
+        <option value="commercial" data-key="realEstateOption3">عقار تجاري</option>
+        <option value="land" data-key="realEstateOption4">أرض</option>
+    </select>
+</div>
+                            <div class="form-group">
+                                <label for="transaction-type">نوع المعاملة</label>
+                                <select id="transaction-type" name="transaction-type" required>
+                                    <option value="" data-key="realEstateOptionSelect2">اختر نوع المعاملة</option>
+                                    <option value="buy" data-key="realEstateOption5">شراء</option>
+                                    <option value="rent" data-key="realEstateOption6">إيجار</option>
+                                    <option value="offer-rent" data-key="realEstateOption7">Offer for Rent</option>
+                                    <option value="request-rent" data-key="realEstateOption8">Request to Rent</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="location" data-key="realEstateLabel3">الموقع المفضل</label>
+                                 <select id="location" name="location" class="city-select" required>
+                                 <option value="" data-key="selectCityPlaceholder">اختر المدينة</option>
+                                 </select>
+                            </div>
+                            <div class="form-group">
+                    <label data-key="realEstateLabel4">نطاق الميزانية ($)</label>
+                     <div style="display:flex;gap:10px;">
+                      <input type="number" name="budget-min" data-key="budgetMin" aria-label="Minimum bütçe" placeholder="Min">
+                   <input type="number" name="budget-max" data-key="budgetMax" aria-label="Maksimum bütçe" placeholder="Max">
+                     </div>
+                          </div>
+                            <div class="form-group">
+    <label for="additional-req" data-key="realEstateLabel5">متطلبات محددة</label>
+    <textarea id="additional-req" name="additional-requirements" data-key="additionalRq"></textarea>
+</div>
+                            <div class="form-group">
+    <label for="property-images" data-key="realEstateLabel6">صور العقار</label>
+    <input type="file" id="property-images" name="property-images" multiple accept="image/*">
+</div>
+                            <div class="form-group">
+    <label for="property-address" data-key="realEstateLabel7">موقع كتابي أو رابط GPS</label>
+    <input type="text" id="property-address" name="property-address" aria-label="موقع كتابي أو رابط GPS">
+</div>
+                            <div class="form-group">
+    <label for="required-rooms" data-key="realEstateLabel8">عدد الغرف المطلوبة</label>
+    <input type="number" id="required-rooms" name="required-rooms" min="1" aria-label="عدد الغرف المطلوبة">
+</div>
+                            <button type="submit" class="submit-btn" data-key="realEstateSubmit">إرسال الطلب</button>
+                        </form>
+                    </div>
+                </div>
+                <div id="latest-real-estate-posts" class="service-latest-posts"></div>
+
+                <!-- Tourism -->
+                <div id="tourism-page" class="service-content" style="display:none;">
+                    <h2 data-key="service2Title">الخدمات السياحية</h2>
+                    <p data-key="service2Desc">اختبر جمال تركيا الأخاذ مع باقاتنا السياحية المختارة بعناية.</p>
+                    <div class="service-form">
+                        <h2 data-key="tourismFormTitle">استفسار عن باقة سياحية</h2>
+                        <form id="tourismForm">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                                <div class="form-group"><label data-key="labelFirstName">الاسم الأول</label><input type="text" name="first-name" required></div>
+                                <div class="form-group"><label data-key="labelLastName">الاسم الأخير</label><input type="text" name="last-name" required></div>
+                            </div>
+                            <div class="form-group"><label data-key="labelEmail">البريد الإلكتروني</label><input type="email" name="email" required></div>
+                            <div class="form-group"><label data-key="labelPhone">رقم الهاتف</label><input type="tel" name="phone" required></div>
+                            <div class="form-group">
+                                <label data-key="tourismLabel1">تفضيل الباقة</label>
+                                <select name="package-type" required>
+                                    <option value="best-offers" data-key="tourismOption1">أريد الحصول على أفضل عروضكم</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="tourismLabel2">مدينة الوجهة</label>
+                                <select name="city" class="city-select" required>
+                                    <option value="" data-key="selectCityPlaceholder">اختر المدينة</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="tourismDateRange">تاريخ السفر</label>
+                                <input type="text" id="tourism-date-range" name="tourism-date-range" placeholder="Select Date Range" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="tourismLabel4">عدد المسافرين</label>
+                                <input type="number" name="travelers" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="tourismLabel5">تفضيل النقل</label>
+                                <select name="transportation" required>
+                                    <option value="with-driver" data-key="tourismOption3">سيارة مع سائق</option>
+                                    <option value="without-driver" data-key="tourismOption4">سيارة بدون سائق</option>
+                                    <option value="driver-translator" data-key="tourismOption8">سائق ومترجم</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="tourismLabel6">احتياجات الإقامة</label>
+                                <select name="hotel" required>
+                                    <option value="need" data-key="tourismOption5">بحاجة لحجز فندق</option>
+                                    <option value="have" data-key="tourismOption6">لدي بالفعل خطتي</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="tourismLabel7">نوع الرحلة</label>
+                                <select name="trip-type" required>
+                                    <option value="group" data-key="tourismOption9">رحلة مع جروب</option>
+                                    <option value="private" data-key="tourismOption10">خاصة بالعائلة فقط</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="tourismLabel8">نوع الغرفة</label>
+                                <select name="room-type">
+                                    <option value="single" data-key="tourismOption11">فردي</option>
+                                    <option value="double" data-key="tourismOption12">زوجي</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="tourismLabel9">عدد الغرف</label>
+                                <input type="number" name="num-rooms" min="1">
+                            </div>
+                            <button type="submit" class="submit-btn" data-key="tourismSubmit">إرسال الاستفسار</button>
+                        </form>
+                    </div>
+                </div>
+                <div id="latest-tourism-posts" class="service-latest-posts"></div>
+
+                <!-- Student -->
+                <div id="student-page" class="service-content" style="display:none;">
+                    <h2 data-key="service3Title">الخدمات الطلابية</h2>
+                    <p data-key="service3Desc">تنقل في نظام التعليم التركي بإرشاد خبرائنا.</p>
+                    <div class="service-form">
+                        <h2 data-key="studentFormTitle">طلب خدمة طلابية</h2>
+                        <form id="studentForm">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                                <div class="form-group"><label data-key="labelFirstName">الاسم الأول</label><input type="text" name="first-name" required></div>
+                                <div class="form-group"><label data-key="labelLastName">الاسم الأخير</label><input type="text" name="last-name" required></div>
+                            </div>
+                            <div class="form-group"><label data-key="labelEmail">البريد الإلكتروني</label><input type="email" name="email" required></div>
+                            <div class="form-group"><label data-key="labelPhone">رقم الهاتف</label><input type="tel" name="phone" required></div>
+                            <div class="form-group"><label data-key="studentLabel2">العمر</label><input type="number" name="student-age" min="16" required></div>
+                            <div class="form-group">
+                                <label data-key="studentLabel3">الجنس</label>
+                                <select name="student-gender" required>
+                                    <option value="" data-key="studentOptionSelect">اختر الجنس</option>
+                                    <option value="male" data-key="studentOption1">ذكر</option>
+                                    <option value="female" data-key="studentOption2">أنثى</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="studentLabel4">المدينة المفضلة</label>
+                                <select name="student-city" class="city-select" required>
+                                    <option value="" data-key="selectCityPlaceholder">اختر المدينة</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="studentLabel5">تفضيل نوع الجامعة</label>
+                                <select name="university-type" required>
+                                    <option value="public" data-key="studentOption3">جامعة حكومية</option>
+                                    <option value="private" data-key="studentOption4">جامعة خاصة</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="studentLabel6">المستوى الدراسي المطلوب</label>
+                                <select name="degree-type" required>
+                                    <option value="institute" data-key="studentOption5">معهد مهني</option>
+                                    <option value="bachelor" data-key="studentOption6">بكالوريوس</option>
+                                    <option value="master" data-key="studentOption7">ماجستير</option>
+                                    <option value="phd" data-key="studentOption8">دكتوراه</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label data-key="studentLabel7">المجال الدراسي</label><input type="text" name="major" data-key="studentMajor" required></div>
+                            <div class="form-group">
+                                <label data-key="studentLabel8">لغة الدراسة المفضلة</label>
+                                <select name="study-language" required>
+                                    <option value="english" data-key="studentOption9">English</option>
+                                    <option value="turkish" data-key="studentOption10">Turkish</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="studentLabel9">خيارات السكن</label>
+                                <select name="student-accommodation" required>
+                                    <option value="yurt" data-key="studentOption11">يورت/سكن جامعي</option>
+                                    <option value="apartment" data-key="studentOption12">شقة</option>
+                                    <option value="private-room" data-key="studentOption13">غرفة خاصة</option>
+                                    <option value="already-have" data-key="studentOption14">لدي سكن بالفعل</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="studentLabel10">هل تحتاج سنة تحضيرية للغة؟</label>
+                                <select name="prep-year" required>
+                                    <option value="yes" data-key="studentOption15">نعم</option>
+                                    <option value="no" data-key="studentOption16">لا</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="studentLabel11">خدمات ما بعد القبول</label>
+                                <div style="display:flex;flex-direction:column;gap:5px;">
+                                    <label><input type="checkbox" name="post-services" value="attestation"> <span data-key="studentCheck1">تصديق الشهادات</span></label>
+                                    <label><input type="checkbox" name="post-services" value="passport"> <span data-key="studentCheck2">جواز السفر</span></label>
+                                    <label><input type="checkbox" name="post-services" value="kimlik"> <span data-key="studentCheck3">استخراج كملك طلابي</span></label>
+                                </div>
+                            </div>
+                            <button type="submit" class="submit-btn" data-key="studentSubmit">إرسال الطلب</button>
+                        </form>
+                    </div>
+                </div>
+                <div id="latest-student-posts" class="service-latest-posts"></div>
+
+                <!-- Opportunities Feed -->
+                <div id="opportunities-page" class="service-content" style="display:none;">
+                    <h2 class="section-title" data-key="allOppTitle" style="text-align:right;margin-bottom:2rem;">All Opportunities</h2>
+                    <p class="section-subtitle" data-key="allOppSubtitle" style="text-align:right;margin-bottom:2rem;">Explore all our latest listings and offers.</p>
+                    <div class="products-grid" id="all-opportunities-grid">
+                        <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+                    </div>
+                </div>
+
+                <!-- Medical -->
+                <div id="medical-page" class="service-content" style="display:none;">
+                    <h2 data-key="service4Title">الخدمات العلاجية</h2>
+                    <p data-key="service4Desc">الوصول إلى نظام الرعاية الصحية العالمي في تركيا.</p>
+                    <div class="service-form">
+                        <h2 data-key="medicalFormTitle">استشارة الخدمة الطبية</h2>
+                        <form id="medicalForm">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                                <div class="form-group"><label data-key="labelFirstName">الاسم الأول</label><input type="text" name="first-name" required></div>
+                                <div class="form-group"><label data-key="labelLastName">الاسم الأخير</label><input type="text" name="last-name" required></div>
+                            </div>
+                            <div class="form-group"><label data-key="labelEmail">البريد الإلكتروني</label><input type="email" name="email" required></div>
+                            <div class="form-group"><label data-key="labelPhone">رقم الهاتف</label><input type="tel" name="phone" required></div>
+                            <div class="form-group">
+                                <label data-key="medicalLabel1">الجنس</label>
+                                <select name="patient-gender" required>
+                                    <option value="" data-key="medicalOptionSelect">اختر الجنس</option>
+                                    <option value="male" data-key="medicalOption1">ذكر</option>
+                                    <option value="female" data-key="medicalOption2">أنثى</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="medicalLabel2">الجنسية</label>
+                                <select name="patient-nationality" required>
+                                    <option value="saudi">Saudi Arabia</option><option value="uae">UAE</option>
+                                    <option value="kuwait">Kuwait</option><option value="qatar">Qatar</option>
+                                    <option value="egypt">Egypt</option><option value="jordan">Jordan</option>
+                                    <option value="syria">Syria</option><option value="iraq">Iraq</option>
+                                    <option value="palestine">Palestine</option><option value="morocco">Morocco</option>
+                                    <option value="other" data-key="medicalOptionOther">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="medicalLabel3">وصف الحالة الطبية</label>
+                                <textarea name="medical-condition" data-key="medicalConditionDesc" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="medicalLabel4">الخدمات الطبية المطلوبة</label>
+                                <select name="medical-services" required>
+                                    <option value="" data-key="medicalOptionSelect2">اختر الخدمة</option>
+                                    <option value="womens-health" data-key="medicalOption3">صحة المرأة والتوليد</option>
+                                    <option value="surgery" data-key="medicalOption4">الإجراءات الجراحية</option>
+                                    <option value="hair-transplant" data-key="medicalOption5">زراعة الشعر</option>
+                                    <option value="dental" data-key="medicalOption6">خدمات الأسنان</option>
+                                    <option value="other" data-key="medicalOption7">خدمة طبية أخرى</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="medicalLabel5">متطلبات الإقامة</label>
+                                <select name="accommodation" required>
+                                    <option value="hotel-room" data-key="medicalOption8">غرفة فندق</option>
+                                    <option value="apartment" data-key="medicalOption9">شقة مفروشة</option>
+                                    <option value="not-needed" data-key="medicalOption10">لا حاجة للإقامة</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="medicalLabel6">احتياجات النقل</label>
+                                <select name="medical-transportation" required>
+                                    <option value="with-driver" data-key="medicalOption11">سيارة مع سائق</option>
+                                    <option value="without-driver" data-key="medicalOption12">سيارة ذاتية القيادة</option>
+                                    <option value="not-needed" data-key="medicalOption13">لا حاجة للنقل</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="medicalLabel7">خدمات الترجمة</label>
+                                <select name="translator" required>
+                                    <option value="male-translator" data-key="medicalOption14">مترجم ذكر</option>
+                                    <option value="female-translator" data-key="medicalOption15">مترجمة أنثى</option>
+                                    <option value="not-needed" data-key="medicalOption16">لا حاجة للترجمة</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="medicalLabel8">حالة التأمين الصحي</label>
+                                <select name="insurance-status" required>
+                                    <option value="yes" data-key="medicalOption17">نعم، أمتلكه</option>
+                                    <option value="want-purchase" data-key="medicalOption18">لا، أريد شراءه</option>
+                                    <option value="no-need" data-key="medicalOption19">لا، لا أحتاجه</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="submit-btn" data-key="medicalSubmit">إرسال طلب الاستشارة</button>
+                        </form>
+                    </div>
+                </div>
+                <div id="latest-medical-posts" class="service-latest-posts"></div>
+
+                <!-- Business -->
+                <div id="business-page" class="service-content" style="display:none;">
+                    <h2 data-key="service5Title">خدمات الأعمال</h2>
+                    <p data-key="service5Desc">أطلق أو وسع عملك في تركيا مع استشاراتنا المهنية.</p>
+                    <div class="service-form">
+                        <h2 data-key="businessFormTitle">استشارة الخدمة التجارية</h2>
+                        <form id="businessForm">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                                <div class="form-group"><label data-key="labelFirstName">الاسم الأول</label><input type="text" name="first-name" required></div>
+                                <div class="form-group"><label data-key="labelLastName">الاسم الأخير</label><input type="text" name="last-name" required></div>
+                            </div>
+                            <div class="form-group"><label data-key="labelEmail">البريد الإلكتروني</label><input type="email" name="email" required></div>
+                            <div class="form-group"><label data-key="labelPhone">رقم الهاتف</label><input type="tel" name="phone" required></div>
+                            <div class="form-group"><label data-key="businessLabel1">اسم الشركة (إن وجد)</label><input type="text" name="company-name"></div>
+                            <div class="form-group">
+                                <label data-key="businessLabel2">نوع الخدمة المطلوبة</label>
+                                <select name="service-type" required onchange="toggleBusinessOther(this)">
+                                    <option value="open-business" data-key="businessOption1">Open a Business</option>
+                                    <option value="close-business" data-key="businessOption2">Close a Business</option>
+                                    <option value="feasibility" data-key="businessOption3">Feasibility Study</option>
+                                    <option value="site-study" data-key="businessOption4">Site/Location Study</option>
+                                    <option value="recruitment" data-key="businessOption5">Employee Recruitment</option>
+                                    <option value="legal" data-key="businessOption6">Legal Services</option>
+                                    <option value="consulting" data-key="businessOption7">Financial Consulting</option>
+                                    <option value="other" data-key="businessOption8">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="business-other-group" style="display:none;">
+                                <label data-key="businessOtherLabel">Please specify other service</label>
+                                <input type="text" name="service-type-other">
+                            </div>
+                            <div class="form-group">
+                                <label data-key="businessLabel3">معلومات إضافية</label>
+                                <textarea name="additional-info" data-key="businessAdditionalInfo"></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn" data-key="businessSubmit">إرسال استفسار العمل</button>
+                        </form>
+                    </div>
+                </div>
+                <div id="latest-business-posts" class="service-latest-posts"></div>
+
+                <!-- Other -->
+                <div id="other-page" class="service-content" style="display:none;">
+                    <h2 data-key="service6Title">خدمات إضافية</h2>
+                    <p data-key="service6Desc">دعم شامل يشمل الخدمات القانونية، الترجمة، تصاريح الإقامة، والتأمين.</p>
+                    <div class="service-form">
+                        <h2 data-key="otherFormTitle">طلب خدمة إضافية</h2>
+                        <form id="otherForm">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+                                <div class="form-group"><label data-key="labelFirstName">الاسم الأول</label><input type="text" name="first-name" required></div>
+                                <div class="form-group"><label data-key="labelLastName">الاسم الأخير</label><input type="text" name="last-name" required></div>
+                            </div>
+                            <div class="form-group"><label data-key="labelEmail">البريد الإلكتروني</label><input type="email" name="email" required></div>
+                            <div class="form-group"><label data-key="labelPhone">رقم الهاتف</label><input type="tel" name="phone" required></div>
+                            <div class="form-group">
+                                <label data-key="otherLabel1">فئة الخدمة</label>
+                                <select name="other-service-type" required>
+                                    <option value="" data-key="otherOptionSelect">اختر فئة الخدمة</option>
+                                    <option value="legal" data-key="otherOption1">الخدمات القانونية</option>
+                                    <option value="translation" data-key="otherOption2">الترجمة والمصادقة</option>
+                                    <option value="residency" data-key="otherOption3">الإقامة والتأمين</option>
+                                    <option value="transportation" data-key="otherOption4">خدمات النقل</option>
+                                    <option value="other" data-key="otherOption5">خدمة أخرى</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label data-key="otherLabel2">مواصفات الخدمة</label>
+                                <textarea name="other-service-details" data-key="otherServiceDetails" required></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn" data-key="otherSubmit">إرسال طلب الخدمة</button>
+                        </form>
+                    </div>
+                </div>
+                <div id="latest-other-posts" class="service-latest-posts"></div>
+
+            </div><!-- end services-container -->
+        </div><!-- end container -->
+    </section><!-- END SERVICES HUB -->
+
+
+    <!-- ============================================
+         PENDING APPROVAL PAGE
+         ============================================ -->
+    <section id="pending-approval-page" class="service-page">
+        <div class="container" style="text-align:center;padding:6rem 1rem;">
+            <div style="background:white;padding:3rem;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.05);max-width:600px;margin:0 auto;">
+                <i class="fas fa-clock" style="font-size:4rem;color:#d4af37;margin-bottom:1.5rem;"></i>
+                <h1 style="color:#0f4c81;margin-bottom:1rem;" data-key="pendingTitle">حسابك قيد المراجعة</h1>
+                <p style="color:#64748b;font-size:1.1rem;line-height:1.6;margin-bottom:2rem;" data-key="pendingMessage">شكراً لتسجيلك كشريك أعمال. يقوم فريقنا حالياً بمراجعة طلبك.</p>
+                <div style="background:#f8fafc;padding:1rem;border-radius:8px;margin-bottom:2rem;" data-key="pendingTime">وقت المراجعة المتوقع: 24 ساعة</div>
+                <button onclick="navigateTo('home')" class="auth-btn" style="width:100%;justify-content:center;" data-key="backToHome">العودة للرئيسية</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         ADMIN DASHBOARD
+         ============================================ -->
+    <section id="admin-dashboard-page" class="dashboard-section">
+        <div class="admin-header">
+            <div class="container" style="text-align:center;">
+                <h1>System Overwatch</h1>
+                <p style="color:#64748b;letter-spacing:2px;">ADMINISTRATOR LEVEL ACCESS GRANTED</p>
+            </div>
+        </div>
+        <div class="container" style="padding-top:2rem;">
+            <div class="dashboard-content">
+
+                <!-- Pending Approvals -->
+                <div class="dashboard-main" style="background:transparent;border:none;box-shadow:none;padding:0;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <h2 class="panel-title" style="border-color:var(--neon-green);">
+                            <i class="fas fa-users-cog"></i> Access Requests (Pending)
+                        </h2>
+                        <button onclick="loadAdminDashboard()" class="cyber-btn">
+                            <i class="fas fa-sync"></i> REFRESH DATA
+                        </button>
+                    </div>
+                    <div id="admin-pending-list" class="products-grid">
+                        <div class="cyber-card" style="text-align:center;grid-column:1/-1;">
+                            <i class="fas fa-satellite-dish fa-spin" style="font-size:2rem;color:var(--neon-blue)"></i>
+                            <p style="color:white;margin-top:10px">SCANNING DATABASE...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Moderation -->
+                <div class="dashboard-main" style="background:transparent;border:none;box-shadow:none;padding:0;margin-top:4rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+                        <h2 class="panel-title" style="border-color:var(--neon-red);margin-top:0;">
+                            <i class="fas fa-shield-virus"></i> Content Moderation Feed
+                        </h2>
+                        <div style="display:flex;gap:10px;">
+                            <button onclick="loadAllPostsAdmin('active')" class="cyber-btn success" style="font-size:.8rem;">ACTIVE ONLY</button>
+                            <button onclick="loadAllPostsAdmin('hidden')" class="cyber-btn danger" style="font-size:.8rem;">HIDDEN ONLY</button>
+                            <button onclick="loadAllPostsAdmin('all')" class="cyber-btn" style="font-size:.8rem;">SHOW ALL</button>
+                        </div>
+                    </div>
+                    <div id="admin-posts-feed" class="products-grid"></div>
+                </div>
+
+                <!-- Active Businesses -->
+                <div class="dashboard-main" style="background:transparent;border:none;box-shadow:none;padding:0;margin-top:4rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+                        <h2 class="panel-title" style="border-color:var(--neon-blue);">
+                            <i class="fas fa-user-check"></i> Active Business Units
+                        </h2>
+                        <button onclick="loadActiveBusinesses()" class="cyber-btn">
+                            <i class="fas fa-sync"></i> REFRESH ACTIVE
+                        </button>
+                    </div>
+                    <div id="admin-active-list" class="products-grid"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         MODALS
+         ============================================ -->
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 data-key="loginTitle">تسجيل الدخول</h2>
+                <button class="modal-close" onclick="hideModal('loginModal')">&times;</button>
+            </div>
+            <div class="modal-content">
+                <form id="loginForm">
+                    <div class="form-group">
+    <label for="login-email" data-key="labelEmail">البريد الإلكتروني</label>
+    <input type="email" id="login-email" name="email" required>
+</div>
+
+<div class="form-group">
+    <label for="login-password" data-key="labelPassword">كلمة المرور</label>
+    <input type="password" id="login-password" name="password" required>
+</div>
+                    <button type="submit" class="submit-btn">
+                        <span data-key="loginBtn">تسجيل الدخول</span>
+                    </button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <span data-key="noAccount">ليس لديك حساب؟</span>
+                <a onclick="showRegisterModal()" data-key="registerLink">سجل الآن</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 data-key="registerTitle">إنشاء حساب جديد</h2>
+                <button class="modal-close" onclick="hideModal('registerModal')">&times;</button>
+            </div>
+            <div class="modal-content">
+                <form id="registerForm">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px;">
+    <div class="form-group">
+        <label for="reg-first-name" data-key="labelFirstName">الاسم الأول</label>
+        <input type="text" id="reg-first-name" name="first-name" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="reg-last-name" data-key="labelLastName">الاسم الأخير</label>
+        <input type="text" id="reg-last-name" name="last-name" required>
+    </div>
+</div>
+                    <div class="form-group">
+    <label for="register-email" data-key="labelEmail">البريد الإلكتروني</label>
+    <input type="email" id="register-email" name="email" required>
+</div>
+                    <div class="form-group">
+    <label for="register-password" data-key="labelPassword">كلمة المرور</label>
+    <input type="password" id="register-password" name="password" required minlength="6">
+</div>
+                    <div class="role-selection">
+                        <div class="role-option" onclick="selectRole('customer')" id="role-customer">
+                            <i class="fas fa-user"></i>
+                            <h3 data-key="customerRole">عميل</h3>
+                            <p data-key="customerDesc">تصفح الخدمات وأضفها للمفضلة</p>
+                        </div>
+                        <div class="role-option" onclick="selectRole('business')" id="role-business">
+                            <i class="fas fa-briefcase"></i>
+                            <h3 data-key="businessRole">مقدم خدمة</h3>
+                            <p data-key="businessDesc">أنشر خدماتك وأدرجها في السوق</p>
+                        </div>
+                    </div>
+                    <input type="hidden" id="register-role" value="customer">
+                    <button type="submit" class="submit-btn">
+                        <span data-key="registerBtn">إنشاء حساب</span>
+                    </button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <span data-key="haveAccount">لديك حساب بالفعل؟</span>
+                <a onclick="showLoginModal()" data-key="loginLink">تسجيل الدخول</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal-overlay" id="addProductModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 data-key="addProductTitle">إضافة خدمة جديدة</h2>
+                <button class="modal-close" onclick="hideModal('addProductModal')">&times;</button>
+            </div>
+            <div class="modal-content">
+                <form id="addProductForm">
+                    <div class="form-group">
+    <label for="product-title" data-key="productTitle">عنوان الخدمة</label>
+    <input type="text" id="product-title" name="product-title" required>
+</div>
+                    <div class="form-group">
+    <label for="product-description" data-key="productDescription">وصف الخدمة</label>
+    <textarea id="product-description" name="product-description" rows="4" required></textarea>
+</div>
+                    <div class="form-group">
+    <label for="product-price" data-key="productPrice">السعر ($)</label>
+    <input type="number" id="product-price" name="product-price" required min="0" step="0.01">
+</div>
+                    <div class="form-group">
+    <label for="product-category" data-key="productCategory">الفئة</label>
+    <select id="product-category" name="product-category" required>
+        <option value="real-estate" data-key="option1">العقارات</option>
+        <option value="tourism" data-key="option2">السياحة</option>
+        <option value="student" data-key="option3">الطلابية</option>
+        <option value="medical" data-key="option4">الطبية</option>
+        <option value="business" data-key="option5">الأعمال</option>
+        <option value="other" data-key="option6">خدمات أخرى</option>
+    </select>
+</div>
+                    <div class="file-upload">
+                        <label class="file-upload-label" for="product-image">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span data-key="uploadImage">انقر لرفع صورة</span>
+                            <span style="font-size:.9rem;color:var(--text-light);" data-key="maxSize">(الحد الأقصى: 5MB)</span>
+                        </label>
+                        <input type="file" id="product-image" accept="image/*" onchange="previewImage(event)">
+                        <div class="file-preview" id="file-preview"></div>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <span data-key="addProductBtn">إضافة الخدمة</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp FAB -->
+    <a href="https://wa.me/905382136214" target="_blank" rel="noopener noreferrer" class="whatsapp-fab" aria-label="اتصل بنا على واتساب">
+    <i class="fab fa-whatsapp"></i>
+        </a>
+
+    <!-- Flatpickr JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ar.js"></script>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+
+
+</body>
+</html>
